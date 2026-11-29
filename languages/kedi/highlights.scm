@@ -111,6 +111,9 @@
 (package_adapters
   "adapters" @property)
 
+(package_models
+  "models" @property)
+
 (package_adapter
   name: (identifier) @namespace)
 
