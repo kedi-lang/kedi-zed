@@ -20,7 +20,7 @@ the installed `extension.wasm` or `grammars/kedi.wasm`.
 
 ```sh
 cargo test --locked
-RUSTC="$(rustup which rustc)" cargo clippy --locked --all-targets -- -D warnings
+cargo clippy --locked --all-targets -- -D warnings
 cargo build --locked --release --target wasm32-wasip2
 node --test embedded-python-proxy/*.test.mjs
 ```
@@ -28,8 +28,10 @@ node --test embedded-python-proxy/*.test.mjs
 These cover host-Python configuration, debugger registration, launch schema
 conversion, stdio descriptors, missing-package hints and the embedded-Python
 proxy. A raw `wasm32-wasip1` module cannot be loaded as `extension.wasm`. The
-explicit `RUSTC` lets Clippy use rustup's compiler instead of the repository's
-compiler-selection wrapper (`scripts/rustup-rustc`).
+build needs rustup's compiler with the `wasm32-wasip2` target; where another
+`rustc` (Homebrew's, say) comes first on `PATH`, prefix the commands with
+`RUSTC="$(rustup which rustc)"`. The repository pins no toolchain, so Zed's
+extension builder uses its own.
 
 For a manual debugger check, install the dev extension, open
 `examples/debug.kedi`, launch it, break on `> show:`, inspect `message` and the
