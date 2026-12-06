@@ -92,7 +92,7 @@ pub fn launch_configuration(mut config: Value, root: &str) -> Result<Value> {
     if let Some(adapter) = object.remove("kediAdapter") {
         object.insert("adapter".into(), adapter);
     }
-    for key in ["adapter", "model"] {
+    for key in ["adapter", "agent", "model"] {
         if let Some(value) = object.get(key) {
             if value.as_str().is_none_or(|s| s.trim().is_empty()) {
                 return Err(format!("Kedi {key} must be a nonempty string."));

@@ -14,7 +14,8 @@
     "args": { "type": "array", "items": { "type": "string", "pattern": "^[^\\u0000]*$" }, "default": [], "description": "Program arguments, passed without shell parsing." },
     "env": { "type": "object", "propertyNames": { "pattern": "^[^=\\u0000]+$" }, "additionalProperties": { "type": ["string", "null"], "pattern": "^[^\\u0000]*$" }, "default": {}, "description": "Debuggee environment overrides. Use null to remove an inherited variable. Prefer inherited credentials over committed secrets." },
     "stopOnEntry": { "type": "boolean", "default": true, "description": "Stop before the first executable Kedi statement." },
-    "kediAdapter": { "type": "string", "minLength": 1, "description": "Optional Kedi model adapter. Translated to the DAP launch adapter field; Zed reserves adapter for the debugger name." },
+    "kediAdapter": { "type": "string", "minLength": 1, "description": "Optional Kedi framework for direct mode (one request per model call). Translated to the DAP launch adapter field; Zed reserves adapter for the debugger name." },
+    "agent": { "type": "string", "minLength": 1, "description": "Optional Kedi framework or harness for agent mode (an agent run per model call)." },
     "model": { "type": "string", "minLength": 1, "description": "Optional Kedi model override." }
   }
 }
