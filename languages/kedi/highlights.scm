@@ -52,20 +52,29 @@
 "package" @keyword
 
 [
-  "="
   ":="
   "->"
   "|"
 ] @operator
 
+(param "=" @operator)
+(type_field "=" @operator)
+(variable_init_stmt "=" @operator)
+(variable_init_block_stmt "=" @operator)
+
 [
-  "@"
-  "~"
   "<"
   ">"
   "```"
   "`"
 ] @punctuation.special
+
+(procedure_def "@" @punctuation.special)
+(validation_block "@" @punctuation.special)
+(type_def "~" @punctuation.special)
+
+; `=`, `~` and `@` written in template text are text.
+(plain_mark) @text.literal
 
 [
   "("
