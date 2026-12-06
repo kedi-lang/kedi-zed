@@ -20,6 +20,7 @@
   "output"
   "subagent"
   "max_agents"
+  "retries"
   "workflow"
   "mode"
   "tools"
@@ -205,6 +206,9 @@
 
 (max_agents_directive
   value: (positive_integer) @number)
+
+(retries_directive
+  value: (non_negative_integer) @number)
 
 (workflow_directive
   "workflow" @keyword
