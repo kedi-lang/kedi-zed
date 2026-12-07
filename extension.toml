@@ -41,4 +41,4 @@ languages = ["Python"]
 
 [grammars.kedi]
 repository = "https://github.com/kedi-lang/tree-sitter-kedi"
-rev = "516886a95e6a94f4866714a498fe156d509f9461"
+rev = "8c0fe5c7d018dc690a92c49278143e5f95135106"
