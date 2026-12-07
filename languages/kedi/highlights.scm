@@ -69,13 +69,6 @@
   "`"
 ] @punctuation.special
 
-(procedure_def "@" @punctuation.special)
-(validation_block "@" @punctuation.special)
-(type_def "~" @punctuation.special)
-
-; `=`, `~` and `@` written in template text are text.
-(plain_mark) @text.literal
-
 [
   "("
   ")"
@@ -85,6 +78,13 @@
   ":"
   "*"
 ] @punctuation.delimiter
+
+(procedure_def "@" @punctuation.special)
+(validation_block "@" @punctuation.special)
+(type_def "~" @punctuation.special)
+
+; `=`, `~`, `@` and `=>` written in template text are text.
+(plain_mark) @text.literal
 
 (line_comment) @comment
 (return_stmt "=" @keyword)

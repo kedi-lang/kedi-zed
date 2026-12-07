@@ -63,7 +63,7 @@ test('highlights.scm covers hooks directives and type literals', () => {
 test('bootstrap and README pin the compatible published runtime', () => {
   const bootstrap = readFileSync(new URL('../runtime/bootstrap.cjs', import.meta.url), 'utf8');
   const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
-  for (const spec of ['kedi==0.1.9', 'tree-sitter-kedi==0.4.12', 'kedi-debugger==0.1.2']) {
+  for (const spec of ['kedi==0.2.0', 'tree-sitter-kedi==0.4.14', 'kedi-debugger==0.1.3']) {
     assert.ok(bootstrap.includes(spec), `bootstrap missing ${spec}`);
     assert.ok(readme.includes(spec), `README missing ${spec}`);
   }
