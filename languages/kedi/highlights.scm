@@ -37,6 +37,8 @@
   "loop"
   "task"
   "await"
+  "session"
+  "close"
   "send"
   "interrupt"
   "task_group"
