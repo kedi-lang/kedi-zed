@@ -44,6 +44,11 @@
   "task_group"
   "process"
   "map"
+  "judge"
+  "question"
+  "verdict"
+  "threshold"
+  "guards"
 ] @keyword
 
 [
@@ -463,3 +468,10 @@
 
 (raw_invoke_stmt
   "<<" @keyword)
+
+(judge_directive name: (identifier) @function)
+(verdict_directive scale: (identifier) @type)
+(verdict_level name: (verdict_level_name) @constant)
+(threshold_directive value: (threshold_plain_value) @constant)
+(guards_field name: (identifier) @property)
+(guards_field value: (identifier) @function)
